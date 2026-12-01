@@ -9,7 +9,7 @@ Bilgisayarlı Görmenin Temelleri dersi projesi: OpenCV MOG2 ve kendi MOG2 imple
 | `opencv_mog2.py` | **Çıktı 1.** OpenCV'nin hazır MOG2 yöntemiyle maske çıkarır, temizler, nesnelere kutu çizer. |
 | `mymog2.py` | **Çıktı 2.** MOG2 yönteminin Python + NumPy ile yazılmış hali (`MyMOG2` sınıfı). Tek başına çalıştırılmaz, diğer dosyalar içe aktarır. |
 | `karsilastir.py` | **Demo.** İki yöntemi aynı videoda yan yana çalıştırır; IoU ve hızı ekrana ve terminale yazar. |
-| `vtest.avi` | OpenCV'nin örnek videosu (768×576, 10 FPS, 795 kare). |
+| `vtest.avi` | OpenCV'nin örnek videosu (768×576, 10 FPS, 795 kare). Kaynağı için aşağıdaki nota bakın. |
 
 ## Kurulum (bir kere)
 
@@ -44,3 +44,7 @@ Tuşlar: **ESC** çıkış, **SPACE** (sadece karsilastir.py) duraklat / devam.
 **karsilastir.py**
 - Sol üst: orijinal kare · Sağ üst: OpenCV maskesi
 - Sol alt: bizim maske · Sağ alt: fark (turuncu = sadece birinde ön plan olan pikseller)
+
+## Kaynak ve telif notu
+
+`vtest.avi`, OpenCV'nin örnek verisidir: [github.com/opencv/opencv](https://github.com/opencv/opencv) (`samples/data/vtest.avi`). Telif hakları sahiplerine aittir; bu depoda yalnızca eğitim amacıyla, ders projesinde kullanılmıştır.
