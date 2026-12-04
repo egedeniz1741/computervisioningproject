@@ -24,7 +24,7 @@ pip install opencv-python numpy
 Terminalde bu klasöre gelin, sonra:
 
 ```
-python opencv_mog2.py            # Çıktı 1: OpenCV ile, 4 pencere açılır
+python opencv_mog2.py            # Çıktı 1: OpenCV ile, tek pencere (2x2)
 python opencv_mog2.py 0          # aynısı, bilgisayar kamerasıyla
 python karsilastir.py            # Demo: OpenCV ve bizim yöntem yan yana
 ```
@@ -35,11 +35,11 @@ Tuşlar: **ESC** çıkış, **SPACE** (sadece karsilastir.py) duraklat / devam.
 
 ## Pencerelerde ne görüyoruz?
 
-**opencv_mog2.py**
-- *Sonuc (kutular)*: bulunan nesneler yeşil kutu içinde
-- *Ham maske*: beyaz = ön plan, gri = gölge, siyah = arka plan
-- *Temiz maske*: gölge ve gürültü atılmış hali
-- *Modelin ogrendigi arka plan*: MOG2'nin "boş sahne" tahmini
+**opencv_mog2.py** (tek pencere, 4 parça)
+- Sol üst, *Sonuc (kutular)*: bulunan nesneler yeşil kutu içinde
+- Sağ üst, *Ham maske*: beyaz = ön plan, gri = gölge, siyah = arka plan
+- Sol alt, *Temiz maske*: gölge ve gürültü atılmış hali
+- Sağ alt, *Ogrenilen arka plan*: MOG2'nin "boş sahne" tahmini
 
 **karsilastir.py**
 - Sol üst: orijinal kare · Sağ üst: OpenCV maskesi

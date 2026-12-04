@@ -10,12 +10,27 @@ Ne yapar?
     python opencv_mog2.py              -> klasördeki vtest.avi ile
     python opencv_mog2.py video.mp4    -> başka bir video ile
     python opencv_mog2.py 0            -> bilgisayarın kamerası ile
-    Çıkmak için ESC'ye basın.
+    Tek pencere açılır, 4 parçaya bölünmüştür. Çıkmak için ESC'ye basın.
 """
 import os
 import sys
 
 import cv2
+import numpy as np
+
+# Tek pencerenin adı ve her bir parçanın (panelin) boyutu.
+# 4 panel 2x2 dizilince pencere 2*PANEL boyutunda olur (768x576).
+PENCERE = "Background Subtraction - OpenCV MOG2"
+PANEL = (384, 288)
+
+
+def etiketle(img, yazi):
+    """Görüntüyü panel boyutuna küçültür ve üstüne bir başlık şeridi yazar."""
+    img = cv2.resize(img, PANEL)
+    cv2.rectangle(img, (0, 0), (PANEL[0], 26), (30, 25, 18), -1)
+    cv2.putText(img, yazi, (8, 19), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (235, 240, 235), 1, cv2.LINE_AA)
+    return img
+
 
 # 1) Video kaynağını seç --------------------------------------------------------
 KLASOR = os.path.dirname(os.path.abspath(__file__))
@@ -36,6 +51,10 @@ mog2 = cv2.createBackgroundSubtractorMOG2(history=500, varThreshold=16, detectSh
 
 # Morfolojik işlemler için küçük, yuvarlak bir çekirdek (3x3 elips)
 kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+
+# Pencere fareyle büyütülüp küçültülebilsin
+cv2.namedWindow(PENCERE, cv2.WINDOW_NORMAL)
+cv2.resizeWindow(PENCERE, PANEL[0] * 2, PANEL[1] * 2)
 
 while True:
     # 3) Sıradaki kareyi oku ---------------------------------------------------
@@ -67,11 +86,20 @@ while True:
         x, y, w, h = cv2.boundingRect(c)  # bölgeyi saran dikdörtgen
         cv2.rectangle(sonuc, (x, y), (x + w, y + h), (0, 255, 0), 2)
 
-    # 7) Göster ------------------------------------------------------------------
-    cv2.imshow("Sonuc (kutular)", sonuc)
-    cv2.imshow("Ham maske (gri = golge)", ham_maske)
-    cv2.imshow("Temiz maske", maske)
-    cv2.imshow("Modelin ogrendigi arka plan", mog2.getBackgroundImage())
+    # 7) Göster: dört görüntüyü tek pencerede 2x2 ızgara olarak birleştir ---------
+    #    sol üst: kutulu sonuç      | sağ üst: ham maske (gri = gölge)
+    #    sol alt: temiz maske       | sağ alt: modelin öğrendiği arka plan
+    #    Maskeler tek kanallı (gri), renkli karelerle yan yana koyabilmek için
+    #    3 kanala çeviriyoruz. Her parça PANEL boyutuna küçültülüyor.
+    paneller = [
+        etiketle(sonuc, "Sonuc (kutular)"),
+        etiketle(cv2.cvtColor(ham_maske, cv2.COLOR_GRAY2BGR), "Ham maske (gri = golge)"),
+        etiketle(cv2.cvtColor(maske, cv2.COLOR_GRAY2BGR), "Temiz maske"),
+        etiketle(mog2.getBackgroundImage(), "Ogrenilen arka plan"),
+    ]
+    ust = np.hstack(paneller[:2])
+    alt = np.hstack(paneller[2:])
+    cv2.imshow(PENCERE, np.vstack([ust, alt]))
 
     if cv2.waitKey(30) & 0xFF == 27:      # ESC ile çık
         break
